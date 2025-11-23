@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>950</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Automatic Gate</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    QMainWindow {
+        background-color: #121212;
+        color: #f0f0f0;
+        font-family: "Segoe UI";
+        font-size: 11pt;
+    }
+    QGroupBox {
+        border: 1px solid #2c2c2c;
+        border-radius: 8px;
+        margin-top: 10px;
+        background-color: #181818;
+        color: #00ff95;
+        font-weight: bold;
+        padding: 6px;
+    }
+    QPushButton {
+        background-color: #1f1f1f;
+        border-radius: 8px;
+        border: 1px solid #2f2f2f;
+        color: #f0f0f0;
+        font-weight: bold;
+        padding: 8px 16px;
+    }
+    QPushButton:hover {
+        background-color: #292929;
+    }
+    QPushButton:pressed {
+        background-color: #00ff95;
+        color: #121212;
+    }
+    QLabel {
+        color: #e0e0e0;
+    }
+    QTextEdit {
+        background-color: #0f0f0f;
+        color: #00ff95;
+        border: 1px solid #2a2a2a;
+        border-radius: 6px;
+        padding: 8px;
+        font-family: "Consolas";
+        font-size: 10pt;
+    }
+    QStatusBar {
+        background-color: #1a1a1a;
+        color: #aaaaaa;
+    }
+   </string>
+  </property>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+
+    <item>
+     <widget class="QGroupBox" name="groupConnection">
+      <property name="title">
+       <string>Connection</string>
+      </property>
+      <layout class="QHBoxLayout" name="connectionLayout">
+
+       <item>
+        <widget class="QPushButton" name="connectButton">
+         <property name="minimumSize">
+          <size>
+           <width>120</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>160</width>
+           <height>16777215</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Connect</string>
+         </property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QLabel" name="statusLabel">
+         <property name="text">
+          <string>Status: Disconnected</string>
+         </property>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="spacerBetween">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="aboutButton">
+         <property name="text">
+          <string>About</string>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">
+           QPushButton {
+               background-color: #424242;
+               color: #ffffff;
+               font-weight: bold;
+               border-radius: 6px;
+               padding: 6px 12px;
+           }
+           QPushButton:hover {
+               background-color: #616161;
+           }
+           QPushButton:pressed {
+               background-color: #2e2e2e;
+           }
+          </string>
+         </property>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QGroupBox" name="groupControl">
+      <property name="title">
+       <string>Gate Control</string>
+      </property>
+      <layout class="QHBoxLayout" name="controlLayout">
+
+       <item>
+        <widget class="QPushButton" name="activateButton">
+         <property name="text">
+          <string>Activate</string>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">
+           QPushButton {
+               background-color: #00ff95;
+               color: white;
+               font-weight: bold;
+           }
+           QPushButton:hover {
+               background-color: #33ffaa;
+           }
+           QPushButton:pressed {
+               background-color: #00cc77;
+           }
+          </string>
+         </property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="deactivateButton">
+         <property name="text">
+          <string>Deactivate</string>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">
+           QPushButton {
+               background-color: #ff4c4c;
+               color: white;
+               font-weight: bold;
+           }
+           QPushButton:hover {
+               background-color: #ff6b6b;
+           }
+           QPushButton:pressed {
+               background-color: #cc3b3b;
+           }
+          </string>
+         </property>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QGroupBox" name="groupLogs">
+      <property name="title">
+       <string>Logs</string>
+      </property>
+      <layout class="QVBoxLayout" name="logsLayout">
+
+       <item>
+        <widget class="QTextEdit" name="textLogs">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+
+       <item>
+        <layout class="QHBoxLayout" name="logsButtonsLayout">
+
+         <item>
+          <widget class="QPushButton" name="clearLogsButton">
+           <property name="text">
+            <string>Clear Logs</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+             QPushButton {
+                 background-color: #ff9800;
+                 color: white;
+                 font-weight: bold;
+                 border-radius: 6px;
+                 height: 35px;
+             }
+             QPushButton:hover {
+                 background-color: #ffb74d;
+             }
+             QPushButton:pressed {
+                 background-color: #ef6c00;
+             }
+            </string>
+           </property>
+          </widget>
+         </item>
+
+         <item>
+          <widget class="QPushButton" name="saveLogsButton">
+           <property name="text">
+            <string>Save Logs</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">
+             QPushButton {
+                 background-color: #1e88e5;
+                 color: white;
+                 font-weight: bold;
+                 border-radius: 6px;
+                 height: 35px;
+             }
+             QPushButton:hover {
+                 background-color: #42a5f5;
+             }
+             QPushButton:pressed {
+                 background-color: #1565c0;
+             }
+            </string>
+           </property>
+          </widget>
+         </item>
+
+        </layout>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+</ui>
+

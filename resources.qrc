@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/cancela.png</file>
+    </qresource>
+</RCC>
+
